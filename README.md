@@ -1,4 +1,4 @@
-# This project was prepared as part of the Advanced Algorithms course at the Faculty of Mathematics and Information Science at the Warsaw University of Technology.
+**This project was prepared as part of the Advanced Algorithms course at the Faculty of Mathematics and Information Science at the Warsaw University of Technology.**
 
 ## Authors
 [Antoni Kingston](https://github.com/AntoniKingston), [Michał Piechota](https://github.com/piechotam), [Aleksander Szydłowski](https://github.com/Aleksander-Sz)
