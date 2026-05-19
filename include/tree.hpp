@@ -12,4 +12,6 @@ struct Node {
 
 uint32_t count_nodes(Node* root);
 
+void free_tree(Node* root);
+
 #endif

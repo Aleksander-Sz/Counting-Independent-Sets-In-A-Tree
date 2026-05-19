@@ -1,0 +1,9 @@
+# experiment
+# examples_per_size: 5
+# sizes: 10 20 50
+# seed: 42
+# avg_solver_time: sredni czas dzialania solvera (count_is) w ns
+size,examples_per_size,avg_solver_time_ns,total_solver_time_ns
+10,5,1182.00,5910
+20,5,2062.20,10311
+50,5,5981.00,29905

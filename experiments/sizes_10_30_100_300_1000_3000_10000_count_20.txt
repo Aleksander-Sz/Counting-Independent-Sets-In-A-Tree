@@ -1,0 +1,12 @@
+# experiment
+# examples_per_size: 20
+# sizes: 10 30 100 300 1000 3000 10000
+# avg_solver_time: sredni czas dzialania solvera (count_is) w ns
+size,examples_per_size,avg_solver_time_ns,total_solver_time_ns
+10,20,758.55,15171
+30,20,3026.65,60533
+100,20,12100.90,242018
+300,20,43026.60,860532
+1000,20,172556.75,3451135
+3000,20,629456.95,12589139
+10000,20,2726244.95,54524899

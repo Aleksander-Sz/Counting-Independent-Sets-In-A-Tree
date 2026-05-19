@@ -22,3 +22,27 @@ if(MSVC)
 else()
     target_compile_options(${NAME} PRIVATE -Wall -Wextra -O3)
 endif()
+
+add_executable(generator src/generator.cpp src/generator_main.cpp)
+target_include_directories(generator PRIVATE include)
+
+if(MSVC)
+    target_compile_options(generator PRIVATE /W4)
+else()
+    target_compile_options(generator PRIVATE -Wall -Wextra -O3)
+endif()
+
+add_executable(experiment
+    src/experiment_main.cpp
+    src/generator.cpp
+    src/parser.cpp
+    src/solver.cpp
+    src/tree.cpp
+)
+target_include_directories(experiment PRIVATE include)
+
+if(MSVC)
+    target_compile_options(experiment PRIVATE /W4)
+else()
+    target_compile_options(experiment PRIVATE -Wall -Wextra -O3)
+endif()
