@@ -1,0 +1,186 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+
+\title{Zliczanie zbiorów niezależnych w drzewach}
+\author{Antoni Kingston, Michał Piechota, Aleksander Szydłowski}
+
+\begin{document}
+\maketitle
+
+\section*{Opis problemu}
+
+\subsection*{Definicje i sformułowanie problemu}
+
+Niech $G = (V, E)$ będzie grafem nieskierowanym. 
+Zbiór $I \subseteq V$ nazywamy \textit{zbiorem niezależnym}, jeżeli dla każdych dwóch wierzchołków $u, v \in I$ zachodzi $(u,v) \notin E$.
+
+Problem zliczania zbiorów niezależnych polega na wyznaczeniu liczby wszystkich podzbiorów $I \subseteq V$, które są zbiorami niezależnymi.
+
+W ogólności problem ten jest obliczeniowo trudny, jednak dla szczególnej klasy grafów, jaką są drzewa, istnieją efektywne algorytmy rozwiązujące go w czasie liniowym.
+
+\subsection*{Rys historyczny}
+
+Badania nad strukturami grafowymi mają swoje początki w pracach Leonharda Eulera z XVIII wieku, dotyczących problemu mostów królewieckich, który uznaje się za początek teorii grafów.
+
+W XX wieku teoria grafów rozwinęła się jako samodzielna dziedzina matematyki dyskretnej, a problemy związane ze zbiorami niezależnymi stały się jednym z jej centralnych zagadnień. W szczególności problem maksymalnego zbioru niezależnego został sklasyfikowany jako NP-trudny w przełomowej pracy Richarda Karpa z 1972 roku.
+
+Równolegle rozwijano efektywne algorytmy dla szczególnych klas grafów, takich jak drzewa. Techniki programowania dynamicznego na drzewach stały się standardowym narzędziem w projektowaniu algorytmów dla struktur hierarchicznych.
+
+Współcześnie problem zliczania zbiorów niezależnych jest badany nie tylko w kontekście kombinatorycznym, ale również w fizyce statystycznej oraz analizie sieci.
+
+\section*{Opis algorytmu}
+
+Algorytm opiera się na obserwacji, że dla dowolnego węzła $u \in V$ zbiór niezależny $S$ albo zawiera ten węzeł ($u \in S$), albo go wyklucza ($u \notin S$). Problem można zatem rozwiązać rekurencyjnie, sumując wyniki dla obu tych rozłącznych przypadków. Ze względu na strukturę drzewa, wybory dokonywane w poddrzewach zakorzenionych w dzieciach (lub wnukach) danego węzła są od siebie całkowicie niezależne. Zgodnie z zasadą mnożenia, łączna liczba sposobów na utworzenie zbioru niezależnego w danym scenariuszu jest iloczynem wyników obliczonych dla odpowiednich poddrzew. Niech $\text{IS}(u)$ oznacza liczbę zbiorów niezależnych w drzewie o korzeniu $u$. Wtedy:
+
+\begin{enumerate}
+    \item \textbf{Przypadek, gdy $u \notin S$ (wykluczamy korzeń):} \\
+    Dzieci węzła $u$ mogą, ale nie muszą należeć do zbioru niezależnego. Oznacza to, że dla każdego dziecka $v_i$ możemy wybrać dowolny zbiór niezależny z jego poddrzewa. Liczba kombinacji wynosi:
+    \[ C = \prod_{v \in \text{children}(u)} \text{IS}(v) \]
+
+    \item \textbf{Przypadek, gdy $u \in S$ (dołączamy korzeń):} \\
+    Żadne z dzieci węzła $u$ nie może należeć do zbioru. W tej sytuacji musimy rozważyć poddrzewa zaczynające się od wnuków węzła $u$. Ponieważ dzieci są wykluczone, w każdym poddrzewie wnuka $w_j$ możemy wybrać dowolny zbiór niezależny. Liczba kombinacji wynosi:
+    \[ GC = \prod_{w \in \text{grandchildren}(u)} \text{IS}(w) \]
+\end{enumerate}
+
+\noindent
+Ostatecznie całkowita liczba zbiorów niezależnych w poddrzewie o korzeniu $u$ wynosi:
+\[ \text{IS}(u) = C + GC \]
+
+\noindent
+Dla liści przyjmujemy $\text{IS}(u) = 2$, co odpowiada zbiorowi pustemu oraz zbiorowi jednoelementowemu $\{u\}$. Ponieważ podproblemy nakładają się, wykorzystujemy programowanie dynamiczne, co pozwala uniknąć wielokrotnego przeliczania tych samych poddrzew.
+
+\begin{algorithm}[h]
+    \caption{Liczba zbiorów niezależnych w drzewie}
+    \begin{algorithmic}[1]
+    \Procedure{CountIS}{$u, dp$}
+        \If{$dp[u] > 0$} \Comment{Wynik został już obliczony, zwracamy}
+            \State \Return $dp[u]$
+        \EndIf
+
+        \State $C \gets 1$ \Comment{Liczba zbiorów niezależnych, gdy $u \notin S$}
+        \State $GC \gets 1$ \Comment{Liczba zbiorów niezależnych, gdy $u \in S$}
+        
+        \For{child $v$ of node $u$}
+            \State $C \gets C \times \texttt{CountIS}(v, dp)$
+            \For{for child $w$ of node $v$}
+                \State $GC \gets GC \times \texttt{CountIS}(w, dp)$
+            \EndFor
+        \EndFor
+        
+        \State $dp[u] \gets C + GC$ \Comment{Sumujemy oba przypadki i zapisujemy wynik}
+        \State \Return $dp[u]$
+    \EndProcedure
+    \end{algorithmic}
+    \end{algorithm}
+
+\section*{Dowód poprawności}
+\textit{Dowód indukcyjny.} Dla $n = 1$, czyli samego korzenia, istnieją dokładnie dwa zbiory niezależne, zbiór pusty oraz zbiór zawierający ten wierzchołek. Zatem $\text{IS}(u) = 2$. Algorytm poprawnie zwraca tę wartość, ponieważ dla liści omija pętle (brak dzieci), poprawnie przypisując i zwracając wartość $2$.
+\newline
+
+\noindent
+Niech $n \ge 2$. Rozważmy drzewo o $n$ wierzchołkach z korzeniem $u$. Liczba zbiorów niezależnych w tym drzewie jest sumą liczby zbiorów niezależnych, które nie zawierają węzła $u$ (oznaczmy tę liczbę jako $C$) oraz tych, które go zawierają (oznaczmy jako $GC$).
+\newline
+
+\noindent
+W przypadku, gdy $u$ nie jest częścią zbioru niezależnego, każde dziecko $v$ może być dowolnie włączone lub wykluczone. Zbiory niezależne w poddrzewach zaczynających się od dzieci $v$ są niezależne między sobą, więc z zasady mnożenia łączna liczba zbiorów niezależnych w tym przypadku to iloczyn liczby zbiorów niezależnych w tych poddrzewach, czyli:
+$$C = \prod_{v \in \text{children}(u)} \text{IS}(v)$$
+
+\noindent
+W przypadku, gdy $u$ jest częścią zbioru niezależnego, żadne z jego dzieci nie może być częścią zbioru. W związku z tym, liczba zbiorów niezależnych w tym przypadku jest iloczynem liczby zbiorów niezależnych w poddrzewach zaczynających się od wnuków $w$ węzła $u$, czyli:
+$$GC = \prod_{w \in \text{grandchildren}(u)} \text{IS}(w)$$
+
+\noindent
+Zatem całkowita liczba zbiorów niezależnych w drzewie o korzeniu $u$ jest sumą tych dwóch rozłącznych przypadków, czyli $\text{IS}(u) = C + GC$. Algorytm poprawnie implementuje tę logikę, obliczając wyniki dla poddrzew i łącząc je zgodnie z powyższymi wzorami.
+
+\section*{Złożoność czasowa}
+Dzięki wykorzystaniu programowania dynamicznego, funkcja dla każdego wierzchołka wykonuje pełne obliczenia dokładnie raz. Każde kolejne wywołanie dla przetworzonego już wierzchołka wykorzystuje zapisany wynik, co kosztuje czas stały $O(1)$. 
+\newline
+
+\noindent
+Dla danego węzła $u$, algorytm wykonuje liczbę operacji proporcjonalną do liczby jego dzieci oraz liczby jego wnuków. Niech $c(u)$ oznacza liczbę dzieci węzła $u$, a $gc(u)$ liczbę jego wnuków. Czas działania wynosi
+$$T(N) = \sum_{u \in V} (O(1) + c(u) + gc(u))$$
+
+\noindent
+Możemy uprościć tę sumę, analizując strukturę drzewa:
+\begin{enumerate}
+    \item Suma $\sum_{u \in V} c(u)$ to całkowita liczba dzieci w drzewie. Ponieważ każdy wierzchołek (oprócz korzenia) jest dzieckiem dokładnie jednego wierzchołka, suma ta wynosi dokładnie $N - 1$.
+    \item Suma $\sum_{u \in V} gc(u)$ to całkowita liczba wnuków w drzewie. Każdy wierzchołek może być wnukiem co najwyżej jednego wierzchołka (swojego "dziadka"). Zatem ta suma również jest ograniczona przez $N - 1$.
+\end{enumerate}
+
+Podstawiając to do równania na czas działania, otrzymujemy:
+$$T(N) = O(N) + O(N) + O(N) = O(N)$$
+
+\section*{Opis wejścia/wyjścia}
+\label{sec:io}
+\subsection*{Wejsćie}
+Drzewo jest spójne nie ma zatem potrzeby oddzielnego specyfikowania wierzchołków, wystarczą krawędzie. Będą one wczytywane jako lista par liczb całkowitych (oznaczających wierzchołki) od $0$ do $N-1$, gdzie $N = |V|$. Każda krawędź będzie w osobnej linijce, a jej wierzchołki oddzielone spacją.
+\subsection*{Wyjście}
+Wyjście będzie liczbą całkowitą - liczbą zbiorów niezależnych w grafie z wejścia.
+\subsection*{Przykład}
+\textbf{Wejście:}
+\begin{verbatim}
+0 1
+1 2
+1 3
+3 4
+3 5
+\end{verbatim}
+
+\noindent\textbf{Wyjście:}
+\begin{verbatim}
+24
+\end{verbatim}
+% \bibliographystyle{alpha}
+% \bibliography{sample}
+
+\section{Zmiany względem pierwotnego raportu}
+\begin{enumerate}
+    \item Dodano Instrukcję obsługi
+    \item Dodano Wnioski
+\end{enumerate}
+
+\section*{Instrukcja obsługi}
+Po kompilacji mamy dostępne 4 pliki wykonywalne: \textit{main}, \textit{counter}, \textit{generator} oraz \textit{experiment}. 
+\subsection*{main}
+Program \textit{main}, wczytujący przykład ze statycznej ścieżki, wykonuje się poprawnie tylko z głównego katalogu projektu. 
+\subsection*{counter}
+Program \textit{counter} to program docelowy, którego wejście/wyjście opisane jest w odpowiedniej w \hyperref[sec:io]{jednej z poprzednich części tego raportu}.
+\subsection{generator}
+
+\section*{Wnioski}
+
+Problem zliczania zbiorów niezależnych w drzewach, mimo swojej ogólnej NP-trudnej natury, okazuje się efektywnie rozwiązywalny dzięki wykorzystaniu struktury drzewa oraz programowania dynamicznego. Kluczową obserwacją umożliwiającą konstrukcję algorytmu jest rozbicie problemu na dwa rozłączne przypadki dla każdego wierzchołka: jego uwzględnienie lub pominięcie w zbiorze niezależnym.
+
+Zastosowanie podejścia rekurencyjnego wraz z zasadą mnożenia pozwala na niezależne przetwarzanie poddrzew, co znacząco upraszcza obliczenia. Dzięki zapamiętywaniu wyników dla podproblemów (memoizacji), każdy wierzchołek drzewa jest przetwarzany co najwyżej raz, co zapewnia liniową złożoność czasową algorytmu.
+
+Otrzymany wynik pokazuje, że struktury hierarchiczne, takie jak drzewa, umożliwiają efektywne rozwiązywanie problemów kombinatorycznych, które w ogólności są obliczeniowo trudne. Podejście to może być również łatwo adaptowane do innych problemów na drzewach, w których występuje podobna niezależność podstruktur.
+
+Dodatkowo, analiza algorytmu wskazuje na znaczenie poprawnego modelowania zależności między wierzchołkami — błędne uwzględnienie relacji (np. dzieci i wnuków) mogłoby prowadzić do niepoprawnych wyników. Poprawność rozwiązania wynika bezpośrednio z indukcyjnej struktury drzewa oraz rozdzielności rozważanych przypadków.
+
+\section*{Podział pracy}
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Osoba} & \textbf{Zadania}\\
+\hline
+Michał Piechota & Rozwiązanie w C++, dokumentacja\\
+\hline
+Antoni Kingston & Opracowanie rozwiązania, generator danych, wizualizacje\\
+\hline
+Aleksander Szydłowski & Opracowanie rozwiązania, dokumentacja, testowanie\\
+\hline
+\end{tabular}
+\caption{Podział pracy między członkami zespołu}
+\end{table}
+
+\end{document}

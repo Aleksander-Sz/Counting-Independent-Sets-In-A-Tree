@@ -5,9 +5,16 @@
 
 #include <fstream>
 #include <iostream>
+#include <istream>
 #include <string>
+#include <vector>
 
-// returns root of the tree
+std::vector<std::vector<uint32_t>> read_adj_list(std::istream& in);
+
+// returns root of the tree, or nullptr on error
+Node* build_tree(const std::vector<std::vector<uint32_t>>& adj);
+
 Node* parse_tree(const std::string& file_path);
+Node* parse_tree(std::istream& in);
 
 #endif
