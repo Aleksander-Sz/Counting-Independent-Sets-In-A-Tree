@@ -84,9 +84,9 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot(sizes, times_ns, marker="o", linewidth=1.5, markersize=6)
-    ax.set_xlabel("Tree size (vertices)")
-    ax.set_ylabel("Average solver time (ns)")
-    ax.set_title("Independent-set counter: time vs tree size")
+    ax.set_xlabel("Liczba wierzchołków")
+    ax.set_ylabel("Średni czas działania solvera (ns)")
+    ax.set_title("Zliczacz zbiorów niezależnych: czas vs rozmiar drzewa")
     ax.grid(True, alpha=0.3)
     if len(sizes) >= 2 and sizes[0] > 0 and sizes[-1] / sizes[0] >= 10:
         ax.set_xscale("log")
