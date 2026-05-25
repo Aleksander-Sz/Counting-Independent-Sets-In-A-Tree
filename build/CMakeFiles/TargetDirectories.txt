@@ -1,0 +1,6 @@
+/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/main.dir
+/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/counter.dir
+/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/generator.dir
+/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/experiment.dir
+/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/edit_cache.dir
+/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/rebuild_cache.dir

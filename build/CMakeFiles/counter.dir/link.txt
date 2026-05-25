@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/counter.dir/link.d CMakeFiles/counter.dir/src/counter_main.cpp.o CMakeFiles/counter.dir/src/tree.cpp.o CMakeFiles/counter.dir/src/parser.cpp.o CMakeFiles/counter.dir/src/solver.cpp.o -o counter
