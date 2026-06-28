@@ -43,12 +43,12 @@ std::optional<uint64_t> parse_u64(const char* text) {
     }
 }
 
-std::string build_experiment_name(const std::vector<uint32_t>& sizes,
-                                  uint32_t count_per_size,
+std::string build_experiment_name(const std::vector<long long>& sizes,
+                                  long long count_per_size,
                                   const std::optional<uint64_t>& seed) {
     std::ostringstream name;
     name << "sizes";
-    for (uint32_t size : sizes) {
+    for (long long size : sizes) {
         name << '_' << size;
     }
     name << "_count_" << count_per_size;
@@ -58,29 +58,29 @@ std::string build_experiment_name(const std::vector<uint32_t>& sizes,
     return name.str();
 }
 
-std::string example_path(const std::string& dir, uint32_t size, uint32_t index) {
+std::string example_path(const std::string& dir, long long size, long long index) {
     std::ostringstream path;
     path << dir << "/example_" << size << '_' << index << ".txt";
     return path.str();
 }
 
 struct SizeBenchmarkResult {
-    uint32_t size;
-    uint32_t examples;
+    long long size;
+    long long examples;
     double avg_solver_time_ns;
     uint64_t total_solver_time_ns;
 };
 
-SizeBenchmarkResult benchmark_size(uint32_t size, uint32_t count,
+SizeBenchmarkResult benchmark_size(long long size, long long count,
                                    const std::string& examples_dir) {
     uint64_t total_ns = 0;
 
-    for (uint32_t index = 1; index <= count; ++index) {
+    for (long long index = 1; index <= count; ++index) {
         const std::string path = example_path(examples_dir, size, index);
         Node* root = parse_tree(path);
 
         const auto start = std::chrono::steady_clock::now();
-        const uint32_t result = count_is(root);
+        const long long result = count_is(root);
         const auto end = std::chrono::steady_clock::now();
 
         total_ns += static_cast<uint64_t>(
@@ -98,7 +98,7 @@ SizeBenchmarkResult benchmark_size(uint32_t size, uint32_t count,
 }
 
 void write_results(const std::string& result_path,
-                   const std::vector<uint32_t>& sizes, uint32_t count_per_size,
+                   const std::vector<long long>& sizes, long long count_per_size,
                    const std::optional<uint64_t>& seed,
                    const std::vector<SizeBenchmarkResult>& results) {
     std::ofstream out(result_path);
@@ -110,7 +110,7 @@ void write_results(const std::string& result_path,
     out << "# experiment\n";
     out << "# examples_per_size: " << count_per_size << '\n';
     out << "# sizes:";
-    for (uint32_t size : sizes) {
+    for (long long size : sizes) {
         out << ' ' << size;
     }
     out << '\n';
@@ -142,7 +142,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    std::vector<uint32_t> sizes;
+    std::vector<long long> sizes;
     std::string experiments_dir = "experiments";
     std::optional<uint64_t> seed;
 
@@ -181,7 +181,7 @@ int main(int argc, char* argv[]) {
             std::cerr << "Blad: niepoprawny rozmiar: " << arg << '\n';
             return 1;
         }
-        sizes.push_back(static_cast<uint32_t>(*size_opt));
+        sizes.push_back(static_cast<long long>(*size_opt));
     }
 
     if (sizes.empty()) {
@@ -189,7 +189,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    const uint32_t count_per_size = static_cast<uint32_t>(*count_opt);
+    const long long count_per_size = static_cast<long long>(*count_opt);
     const std::string experiment_name =
         build_experiment_name(sizes, count_per_size, seed);
     const std::string examples_dir = experiments_dir + "/examples/" + experiment_name;
@@ -197,7 +197,7 @@ int main(int argc, char* argv[]) {
 
     std::mt19937 rng;
     if (seed) {
-        rng.seed(static_cast<uint32_t>(*seed));
+        rng.seed(static_cast<long long>(*seed));
     } else {
         std::random_device rd;
         rng.seed(rd());
@@ -207,14 +207,14 @@ int main(int argc, char* argv[]) {
         fs::create_directories(examples_dir);
         fs::create_directories(experiments_dir);
 
-        for (uint32_t size : sizes) {
+        for (long long size : sizes) {
             generate_examples(size, count_per_size, examples_dir, 1, rng);
         }
 
         std::vector<SizeBenchmarkResult> results;
         results.reserve(sizes.size());
 
-        for (uint32_t size : sizes) {
+        for (long long size : sizes) {
             std::cout << "Pomiar dla rozmiaru " << size << "...\n";
             results.push_back(benchmark_size(size, count_per_size, examples_dir));
         }

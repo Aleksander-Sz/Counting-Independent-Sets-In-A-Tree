@@ -1,6 +1,5 @@
-/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/main.dir
-/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/counter.dir
-/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/generator.dir
-/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/experiment.dir
-/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/edit_cache.dir
-/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/CMakeFiles/rebuild_cache.dir
+C:/Users/user/source/repos/ISY2/Counting-Independent-Sets-In-A-Tree/buildNew/CMakeFiles/counter.dir
+C:/Users/user/source/repos/ISY2/Counting-Independent-Sets-In-A-Tree/buildNew/CMakeFiles/generator.dir
+C:/Users/user/source/repos/ISY2/Counting-Independent-Sets-In-A-Tree/buildNew/CMakeFiles/experiment.dir
+C:/Users/user/source/repos/ISY2/Counting-Independent-Sets-In-A-Tree/buildNew/CMakeFiles/ALL_BUILD.dir
+C:/Users/user/source/repos/ISY2/Counting-Independent-Sets-In-A-Tree/buildNew/CMakeFiles/ZERO_CHECK.dir

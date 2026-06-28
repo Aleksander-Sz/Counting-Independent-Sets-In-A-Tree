@@ -7,15 +7,15 @@
 #include <utility>
 #include <vector>
 
-std::vector<std::pair<uint32_t, uint32_t>> random_tree(uint32_t n,
+std::vector<std::pair<long long, long long>> random_tree(long long n,
                                                        std::mt19937& rng);
 
 void write_tree(const std::string& path,
-                const std::vector<std::pair<uint32_t, uint32_t>>& edges);
+                const std::vector<std::pair<long long, long long>>& edges);
 
-uint32_t next_example_index(const std::string& output_dir, uint32_t size);
+long long next_example_index(const std::string& output_dir, long long size);
 
-void generate_examples(uint32_t size, uint32_t count, const std::string& output_dir,
-                       uint32_t start_index, std::mt19937& rng);
+void generate_examples(long long size, long long count, const std::string& output_dir,
+                       long long start_index, std::mt19937& rng);
 
 #endif

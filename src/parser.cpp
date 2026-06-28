@@ -4,13 +4,13 @@
 #include <map>
 #include <queue>
 
-std::vector<std::vector<uint32_t>> read_adj_list(std::istream& in) {
-    std::vector<std::vector<uint32_t>> adj;
+std::vector<std::vector<long long>> read_adj_list(std::istream& in) {
+    std::vector<std::vector<long long>> adj;
 
-    uint32_t u, v;
+    long long u, v;
     while (in >> u >> v) {
-        const uint32_t max_v = (u > v) ? u : v;
-        if (max_v >= static_cast<uint32_t>(adj.size())) {
+        const long long max_v = (u > v) ? u : v;
+        if (max_v >= static_cast<long long>(adj.size())) {
             adj.resize(max_v + 1);
         }
         adj[u].push_back(v);
@@ -20,25 +20,25 @@ std::vector<std::vector<uint32_t>> read_adj_list(std::istream& in) {
     return adj;
 }
 
-Node* build_tree(const std::vector<std::vector<uint32_t>>& adj) {
+Node* build_tree(const std::vector<std::vector<long long>>& adj) {
     if (adj.empty()) {
         return nullptr;
     }
 
-    std::map<uint32_t, Node*> id_node_map;
-    for (uint32_t id = 0; id < adj.size(); ++id) {
+    std::map<long long, Node*> id_node_map;
+    for (long long id = 0; id < adj.size(); ++id) {
         Node* node = new Node();
         node->id = id;
         id_node_map[id] = node;
     }
 
-    std::queue<std::pair<uint32_t, uint32_t>> q;
+    std::queue<std::pair<long long, long long>> q;
     q.push({0, UINT32_MAX});
 
     while (!q.empty()) {
         auto [id, parent_id] = q.front();
         q.pop();
-        for (uint32_t child_id : adj[id]) {
+        for (long long child_id : adj[id]) {
             if (child_id == parent_id) {
                 continue;
             }
@@ -66,7 +66,7 @@ Node* parse_tree(const std::string& file_path) {
 }
 
 Node* parse_tree(std::istream& in) {
-    const std::vector<std::vector<uint32_t>> adj = read_adj_list(in);
+    const std::vector<std::vector<long long>> adj = read_adj_list(in);
     if (adj.empty()) {
         return nullptr;
     }

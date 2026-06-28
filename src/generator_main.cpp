@@ -50,7 +50,7 @@ int main(int argc, char* argv[]) {
 
     std::string output_dir = "examples";
     std::optional<uint64_t> seed;
-    std::optional<uint32_t> start_index;
+    std::optional<long long> start_index;
 
     for (int i = 3; i < argc; ++i) {
         const std::string arg = argv[i];
@@ -77,7 +77,7 @@ int main(int argc, char* argv[]) {
                 std::cerr << "Blad: --start musi byc dodatnia liczba calkowita.\n";
                 return 1;
             }
-            start_index = static_cast<uint32_t>(*start_opt);
+            start_index = static_cast<long long>(*start_opt);
             continue;
         }
 
@@ -91,15 +91,15 @@ int main(int argc, char* argv[]) {
 
     std::mt19937 rng;
     if (seed) {
-        rng.seed(static_cast<uint32_t>(*seed));
+        rng.seed(static_cast<long long>(*seed));
     } else {
         std::random_device rd;
         rng.seed(rd());
     }
 
-    const uint32_t size = static_cast<uint32_t>(*size_opt);
-    const uint32_t count = static_cast<uint32_t>(*count_opt);
-    const uint32_t first_index =
+    const long long size = static_cast<long long>(*size_opt);
+    const long long count = static_cast<long long>(*count_opt);
+    const long long first_index =
         start_index.value_or(next_example_index(output_dir, size));
 
     try {

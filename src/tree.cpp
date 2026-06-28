@@ -11,12 +11,12 @@ void free_tree(Node* root) {
     delete root;
 }
 
-uint32_t count_nodes(Node* root) {
+long long count_nodes(Node* root) {
     if (root == nullptr) {
         return 0;
     }
 
-    uint32_t total = 1;
+    long long total = 1;
     for (Node* child : root->children) {
         total += count_nodes(child);
     }

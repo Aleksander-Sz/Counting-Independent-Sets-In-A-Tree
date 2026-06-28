@@ -6,11 +6,11 @@
 #include <vector>
 
 struct Node {
-    uint32_t id;
+    long long id;
     std::vector<Node*> children;
 };
 
-uint32_t count_nodes(Node* root);
+long long count_nodes(Node* root);
 
 void free_tree(Node* root);
 

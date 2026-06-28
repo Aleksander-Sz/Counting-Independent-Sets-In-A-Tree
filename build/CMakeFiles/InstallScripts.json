@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/antek/studia/MSI/algorytmy/Counting-Independent-Sets-In-A-Tree/build/cmake_install.cmake"
+		"C:/Users/user/source/repos/ISY2/Counting-Independent-Sets-In-A-Tree/buildNew/cmake_install.cmake"
 	],
 	"Parallel" : false
 }
